@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Playfair Display', Georgia, serif;
+}
+
+/* ==========================================================================
+   RETRO PASTEL / NEO-BRUTALIST (PLM STYLE) DESIGN SYSTEM
+   ========================================================================== */
+
+/* Page Background & Math Paper Grid */
+html, body {
+  background-color: #fbfbf6 !important; /* Retro warm cream */
+  background-image: 
+    linear-gradient(rgba(30, 30, 24, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 24, 0.06) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  color: #1e1e18 !important; /* Bold warm charcoal/black */
+  background-attachment: fixed !important;
+}
+
+/* Base Typography Mapping */
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 900 !important;
+  color: #1e1e18 !important;
+  letter-spacing: -0.02em !important;
+}
+
+p, span, div, li, td, th {
+  font-family: 'Outfit', sans-serif !important;
+  color: #2d2d2a !important;
+}
+
+/* Underline Highlight Highlight */
+.retro-highlight {
+  background: linear-gradient(120deg, #fbcfe8 0%, #fbcfe8 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 40% !important;
+  background-position: 0 85% !important;
+  color: #1e1e18 !important;
+  padding: 0 4px !important;
+  font-weight: 900 !important;
+}
+
+/* Public Header / Navbar */
+header, .sticky {
+  background-color: #ffffff !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 2px solid #1e1e18 !important;
+  box-shadow: 0 4px 0 0 rgba(30, 30, 24, 0.04) !important;
+}
+
+header a:not([class*="retro-btn"]):not([class*="font-serif"]) {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-size: 0.75rem !important;
+  color: #1e1e18 !important;
+}
+
+header a:hover:not([class*="retro-btn"]) {
+  color: #f43f5e !important; /* Rose highlight on hover */
+}
+
+/* Base Card Styling (Neobrutalist) */
+.retro-card,
+.retro-card-grid > div,
+.retro-card-grid > a,
+.guide-card {
+  background-color: #ffffff !important;
+  border: 2px solid #1e1e18 !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 5px 5px 0px 0px #1e1e18 !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease !important;
+  position: relative !important;
+}
+
+/* Alternate Grid Colors (PLM style) */
+.retro-card-grid > div:nth-child(3n+1),
+.retro-card-grid > a:nth-child(3n+1) {
+  background-color: #fff1f2 !important; /* Soft rose */
+}
+
+.retro-card-grid > div:nth-child(3n+2),
+.retro-card-grid > a:nth-child(3n+2) {
+  background-color: #f0f9ff !important; /* Soft sky blue */
+}
+
+.retro-card-grid > div:nth-child(3n+3),
+.retro-card-grid > a:nth-child(3n+3) {
+  background-color: #f7fee7 !important; /* Soft lime green */
+}
+
+/* Card Hover Interactions */
+.retro-card-interactive:hover,
+.retro-card-grid > div:hover,
+.retro-card-grid > a:hover {
+  transform: translate(-3px, -3px) !important;
+  box-shadow: 8px 8px 0px 0px #1e1e18 !important;
+}
+
+/* Manual Pastel Overrides for specific cards */
+.retro-card-rose {
+  background-color: #fff1f2 !important;
+}
+.retro-card-blue {
+  background-color: #f0f9ff !important;
+}
+.retro-card-green {
+  background-color: #f7fee7 !important;
+}
+.retro-card-cream {
+  background-color: #fffbeb !important;
+}
+
+/* Tilted Sticker Badges */
+.retro-sticker {
+  background-color: #bae6fd !important; /* soft blue sticker default */
+  color: #0369a1 !important; /* dark blue text */
+  border: 2px solid #1e1e18 !important;
+  border-radius: 4px !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-size: 0.7rem !important;
+  padding: 4px 8px !important;
+  box-shadow: 2px 2px 0px 0px #1e1e18 !important;
+  transform: rotate(-1.5deg) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.retro-sticker-pink {
+  background-color: #fbcfe8 !important; /* pink sticker */
+  color: #9d174d !important;
+  transform: rotate(1.5deg) !important;
+}
+
+.retro-sticker-green {
+  background-color: #d9f99d !important; /* green sticker */
+  color: #3f6212 !important;
+  transform: rotate(-1.2deg) !important;
+}
+
+.retro-sticker-yellow {
+  background-color: #fef08a !important; /* yellow sticker */
+  color: #854d0e !important;
+  transform: rotate(0.8deg) !important;
+}
+
+/* Retro Pill Buttons */
+.retro-btn-primary {
+  background-color: #fbcfe8 !important; /* Pastel pink */
+  color: #831843 !important; /* Dark rose text */
+  border: 2px solid #1e1e18 !important;
+  border-radius: 9999px !important;
+  padding: 0.625rem 1.5rem !important;
+  font-weight: 800 !important;
+  font-family: 'Outfit', sans-serif !important;
+  box-shadow: 4px 4px 0px 0px #1e1e18 !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+.retro-btn-primary:hover {
+  background-color: #f9a8d4 !important; /* brighter pink */
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0px 0px #1e1e18 !important;
+}
+
+.retro-btn-secondary {
+  background-color: #ffffff !important;
+  color: #1e1e18 !important;
+  border: 2px solid #1e1e18 !important;
+  border-radius: 9999px !important;
+  padding: 0.625rem 1.5rem !important;
+  font-weight: 800 !important;
+  font-family: 'Outfit', sans-serif !important;
+  box-shadow: 4px 4px 0px 0px #1e1e18 !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+.retro-btn-secondary:hover {
+  background-color: #fdf2f8 !important; /* soft pink hover */
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0px 0px #1e1e18 !important;
+}
+
+/* Input Fields */
+:where(input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="file"],
+select,
+textarea) {
+  background-color: #ffffff !important;
+  color: #1e1e18 !important;
+  border: 2px solid #1e1e18 !important;
+  border-radius: 0.75rem !important;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+
+/* Explicit padding utilities to prevent icon overlapping (high priority overrides) */
+.pl-10 {
+  padding-left: 2.5rem !important;
+}
+.pr-10 {
+  padding-right: 2.5rem !important;
+}
+.pl-12 {
+  padding-left: 3rem !important;
+}
+
+/* Browser Autofill Styling Reset */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1e1e18 !important;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #f43f5e !important; /* Rose focus border */
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15) !important;
+}
+
+/* Gingham Checkered Statistics Banner */
+.retro-stats-section {
+  background-color: #fff0f3 !important;
+  background-image: 
+    linear-gradient(90deg, rgba(251, 207, 232, 0.4) 50%, transparent 50%),
+    linear-gradient(rgba(251, 207, 232, 0.4) 50%, transparent 50%) !important;
+  background-size: 32px 32px !important;
+  border-top: 2px solid #1e1e18 !important;
+  border-bottom: 2px solid #1e1e18 !important;
+}
+
+/* Ticker Marquee Keyframes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-33.33%); }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite !important;
+}
+
+/* Alert Boxes / Toast Notifications */
+.retro-alert-success {
+  background-color: #ecfccb !important; /* lime */
+  color: #3f6212 !important;
+  border: 2px solid #1e1e18 !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0px 0px #1e1e18 !important;
+}
+
+.retro-alert-error {
+  background-color: #ffe4e6 !important; /* rose */
+  color: #9f1239 !important;
+  border: 2px solid #1e1e18 !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0px 0px #1e1e18 !important;
+}
+
+.retro-alert-info {
+  background-color: #e0f2fe !important; /* sky */
+  color: #0369a1 !important;
+  border: 2px solid #1e1e18 !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0px 0px #1e1e18 !important;
+}
+
+/* Footer Section */
+footer {
+  background-color: #ffffff !important;
+  border-top: 2px solid #1e1e18 !important;
+  color: #2d2d2a !important;
+}
+
+footer a:hover {
+  color: #f43f5e !important;
+}
+
+/* Dashboard layouts adjustments */
+.md\:flex .bg-slate-900,
+[role="dialog"] .bg-slate-900 {
+  background-color: #ffffff !important;
+  border-right: 2px solid #1e1e18 !important;
+}
+
+.flex.h-16.flex-shrink-0 {
+  background-color: #ffffff !important;
+  border-bottom: 2px solid #1e1e18 !important;
+}
+
+/* Active tab styles */
+button.border-blue-500, button.text-blue-400, button.border-indigo-500 {
+  border-color: #f43f5e !important;
+  color: #f43f5e !important;
+}
+
+/* Floating animation */
+@keyframes micro-float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: micro-float 3.5s ease-in-out infinite;
+}
+
+/* Tables in Dashboards */
+table thead tr {
+  background-color: #f8fafc !important;
+  border-bottom: 2px solid #1e1e18 !important;
+}
+
+table tbody tr:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* Lightbox Modal */
+.fixed.inset-0.bg-slate-950\/90 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+}
